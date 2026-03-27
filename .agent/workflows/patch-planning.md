@@ -1,0 +1,110 @@
+---
+description: Abbreviated planning for patch/bugfix cycles. Analyzes defects, creates targeted fix AIOUs, and generates a lightweight planning handoff.
+skills_required:
+  - requirements-engineering
+  - systematic-debugging
+  - aiou-decomposition
+  - documentation-standards
+  - rarv-cycle
+---
+
+# /patch-planning - Patch Cycle Planning
+
+---
+
+## Lens / Skills / Model
+**Lens**: `[Quality]` | **Model**: Claude Opus 4
+> Apply RARV cycle, session protocol per council-development.md
+
+## Arguments
+| Argument | Required | Description |
+|----------|----------|-------------|
+| (none) | — | Session auto-detects state |
+
+---
+
+## Purpose
+
+Abbreviated planning workflow for **Patch cycles** — focused on analyzing defects and creating targeted fix AIOUs without the full 8-phase planning process.
+
+**This replaces the full Planning Council for Patch cycle types.** It produces a `planning-handoff.md` that the Development Council can consume, maintaining compatibility with existing development workflows.
+
+**Pipeline**: `/patch-planning` → `/dev-scope-analysis` → `/dev-start` → ... → `/validate-start` → ...
+
+**Skipped Councils**: Audit (patches go directly from Development to Validation)
+
+---
+
+## Pre-Conditions
+
+- `project-context.md` must exist with `Cycle Type: Patch`
+- `cycle-baseline.md` must exist (created by `/new-cycle`)
+- `project-manifest.md` must exist
+
+---
+
+## Workflow
+
+### Step 1: Gather Defect Information
+
+**If user provided defect descriptions in `/new-cycle`**:
+- Read `cycle-baseline.md` for defect details
+- Parse each defect into structured format
+
+**If defect-log.md exists from previous audit cycle**:
+- Read archived defect-log from `.cycles/` if referenced
+- Identify open/unresolved defects
+
+**If neither — ask user**:
+Use **Display Template** from `council-development.md` to show: Patch Planning — Defect Analysis
+
+### Step 2: Defect Analysis
+
+For each defect:
+
+1. **Locate affected code**: Search the codebase for files related to the defect
+2. **Identify root cause**: Analyze the code to determine the likely cause
+3. **Assess impact**: What other features or components could be affected by the fix?
+4. **Determine fix approach**: What needs to change?
+
+Create a defect analysis document:
+
+Use **Display Template** from `council-development.md` to show: Defect Analysis
+
+### Step 3: Create Fix AIOUs
+
+For each defect, create an AIOU specification in `specs/aious/`:
+
+Use **Display Template** from `council-development.md` to show: AIOU-FIX-001: Fix [Defect Title]
+
+### Step 4: Architecture Impact Assessment (Light)
+
+Quick check — does any fix require architectural changes?
+
+- If NO: Note "No architectural impact" and skip ADR creation
+- If YES: Create a brief ADR for the change:
+  Use **Display Template** from `council-development.md` to show: ADR-XXX: [Architectural change for fix]
+
+### Step 5: Generate Planning Handoff
+
+Create `handoffs/planning-handoff.md` in the abbreviated format:
+
+Use **Display Template** from `council-development.md` to show: Planning Handoff — Patch Cycle
+
+### Step 6: Update State
+
+1. Update `project-context.md`:
+   - Mark Planning as complete
+   - Note: "Abbreviated planning (Patch cycle)"
+
+2. Update `council-state/planning/current-state.md`:
+   - Mark all phases as complete (abbreviated)
+
+3. Update `progress.md` with planning session summary
+
+### Step 7: Route to Development
+
+Use **Display Template** from `council-development.md` to show: Patch Planning Complete
+Patch Planning [DONE] → Development [ ] → Validation [ ] → Close Cycle
+
+---

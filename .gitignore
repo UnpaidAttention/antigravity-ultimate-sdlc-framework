@@ -1,0 +1,41 @@
+# =============================================================================
+# Antigravity Ultimate SDLC Framework — .gitignore
+# =============================================================================
+
+# Runtime state (created by /init and workflows, not part of the framework)
+council-state/
+specs/
+.cycles/
+.memory/
+audit/
+progress.md
+project-context.md
+project-manifest.md
+product-concept.md
+
+# Handoff files (generated during workflow execution)
+# Templates are tracked — only ignore generated handoff documents
+handoffs/planning-handoff.md
+handoffs/development-handoff.md
+handoffs/audit-handoff.md
+handoffs/validation-handoff.md
+handoffs/defect-log.md
+
+# Antigravity IDE runtime
+.agent/logs/
+.agent/temp/
+.agent/cache/
+.agent/sessions/
+
+# OS artifacts
+.DS_Store
+*.tmp
+*.swp
+Thumbs.db
+
+# Syncthing
+.stfolder/
+.stignore
+
+# Font assets are tracked intentionally — do not ignore
+# assets/fonts/

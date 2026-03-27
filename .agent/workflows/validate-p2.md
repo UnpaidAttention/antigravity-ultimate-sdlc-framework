@@ -1,0 +1,88 @@
+---
+description: Execute Production Track P2 - Failure Mode Analysis. Identify and mitigate potential failure modes.
+skills_required:
+  - fmea-analysis
+  - risk-assessment
+  - resilience-engineering
+  - failure-mitigation
+  - rarv-cycle
+---
+
+# /validate-p2 - Failure Mode Analysis
+
+## Lens / Skills / Model
+**Lens**: `[Operations] + [Performance]` | **Model**: Claude Opus 4.5
+> Apply RARV cycle, session protocol per council-validation.md
+
+## Prerequisites
+
+- P1 (Operational Assessment) must be complete
+
+If prerequisites not met:
+```
+P1 not complete. Run /validate-p1 first.
+```
+
+---
+
+## Workflow
+
+### Step 1: Update Project State
+
+Update `project-context.md`:
+- Set `Current Phase`: P2 - Failure Mode Analysis
+- Set `Status`: in_progress
+
+### Step 2: FMEA Process
+
+Conduct Failure Mode and Effects Analysis:
+
+Use **Display Template** from `council-validation.md` to show: Failure Mode Analysis
+
+### Step 3: Failure Scenarios
+
+Analyze key failure scenarios:
+
+#### Infrastructure Failures
+- Database unavailable
+- Cache failure
+- Network partition
+- Disk full
+
+#### Application Failures
+- Memory leak
+- Deadlock
+- Infinite loop
+- Unhandled exception
+
+#### External Failures
+- Third-party API down
+- Payment processor failure
+- Email service failure
+
+### Step 4: Mitigation Implementation
+
+For high-RPN failure modes:
+
+Use **Display Template** from `council-validation.md` to show: Mitigation: [Failure Mode]
+
+### Step 5: Phase Completion Criteria
+
+- [ ] FMEA completed for all components
+- [ ] High-RPN items mitigated
+- [ ] Detection mechanisms in place
+- [ ] Runbooks created for critical failures
+
+### Step 6: Complete Phase
+
+```
+## P2: Failure Mode Analysis - Complete
+
+**Failure Modes Analyzed**: [X]
+**High RPN (>100)**: [Y]
+**Mitigations Implemented**: [Z]
+
+**Next Step**: Run `/validate-p3` to continue to Performance Optimization
+```
+
+---

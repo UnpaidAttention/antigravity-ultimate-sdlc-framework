@@ -1,0 +1,142 @@
+---
+description: Execute Development Wave 2 - Data Layer. Implement database models, repositories, and migrations.
+skills_required:
+  - database-design
+  - clean-code
+  - test-patterns
+  - data-access
+  - rarv-cycle
+---
+
+# /dev-wave-2 - Data Layer
+
+## Lens / Skills / Model
+**Lens**: `[Architecture]` + `[Quality]` | **Model**: Claude Sonnet 4
+> Apply RARV cycle, session protocol, code review protocol per `council-development.md`
+
+---
+
+## Prerequisites
+
+- Wave 1 (Utilities & Helpers) must be complete
+
+If prerequisites not met:
+```
+Wave 1 not complete. Run /dev-wave-1 first.
+```
+
+---
+
+## Workflow
+
+### Step 1: Update Project State
+
+Update `project-context.md`:
+- Set `Active Council`: development
+- Set `Current Wave`: 2 - Data Layer
+- Set `Status`: in_progress
+
+### Step 2: Review Wave 2 AIOUs
+
+**SCOPE**: In multi-run mode, process only current run's AIOUs.
+
+Read from `specs/wave-summary.md` and `specs/aious/`:
+- List all Wave 2 AIOUs (filtered by run if multi-run)
+- Review data architecture from ADRs
+- Understand data relationships
+
+**Feature Context Loading** (per council-development.md § Feature Context Loading Protocol):
+For each AIOU in this wave, read the parent FEAT spec and deep-dive.
+Record feature context in WORKING-MEMORY.md before beginning implementation.
+
+### Step 3a: Design and Create Schema
+
+**Lens**: `[Architecture]` (primary focus on data modeling)
+
+**Task**:
+Define the database schema, models, and migrations.
+
+1.  **Define database schema/models** for the Wave 2 AIOUs, including entities, relationships, indexes, and constraints.
+2.  **Create the necessary migration files** to apply the schema.
+3.  **Generate seed data scripts** if required for development.
+4.  **Document the data models** and their relationships.
+
+### Step 3b: Implement Repository Layer
+
+**Lens**: `[Architecture]` + `[Quality]` (data access patterns + test coverage)
+
+**Task**:
+Implement the repository layer that interacts with the database.
+
+1.  **Implement the repository/data access layer** for the models defined in Step 3a.
+2.  **Implement CRUD (Create, Read, Update, Delete) operations.**
+3.  **Add any custom queries** required by the AIOUs.
+4.  **Implement data validation** and transaction handling where necessary.
+5.  **Write unit tests** for the repository layer.
+
+### Step 4: Quality Standards
+
+Each data component must:
+- [ ] Follow naming conventions
+- [ ] Have proper indexes for queries
+- [ ] Include validation rules
+- [ ] Have repository tests
+- [ ] Handle errors gracefully
+- [ ] Support transactions where needed
+
+### Step 5: Wave Completion Criteria
+
+**SCOPE**: In multi-run mode, verify only current run's AIOUs.
+
+Before completing this wave, verify:
+- [ ] All Wave 2 AIOUs **in current run** implemented.
+- [ ] Database migrations work (up and down).
+- [ ] All repository tests passing.
+- [ ] No N+1 query issues.
+- [ ] Code reviewed (parallel-code-review).
+- [ ] Committed with proper messages.
+- [ ] **If multi-run**: Run tracker Wave 2 column updated for all AIOUs
+
+### Step 6: Complete Wave
+
+When all criteria met:
+
+1. Update `project-context.md`:
+   - Set Wave 2 status: Complete
+
+2. Update `council-state/development/WORKING-MEMORY.md`:
+   - Mark completed AIOUs
+   - Record session learnings
+
+3. Record metrics in `.metrics/tasks/development/`
+
+4. Create git checkpoint:
+   ```bash
+   git tag wave-2-complete
+   ```
+
+5. Display completion message:
+
+```
+## Wave 2: Data Layer - Complete
+
+**AIOUs Completed**: [X]
+**Models Created**: [Y]
+**Migrations**: [Z]
+**Tests**: [N] passing
+
+**Wave completion security check**: Run `npm audit --audit-level=high` (or stack equivalent). If high/critical findings: fix before proceeding. Run `gitleaks detect --no-git` on files modified in this wave.
+
+**Next Step**: Run `/dev-wave-3` to continue to Services
+```
+
+---
+
+## Code Review Integration
+
+After completing each AIOU, apply parallel 3-reviewer code review:
+- Dispatch 3 reviewers (Security, Quality, Logic focus)
+- If unanimous approval, run Devil's Advocate review
+- Fix all Critical and High issues before marking complete
+
+---
