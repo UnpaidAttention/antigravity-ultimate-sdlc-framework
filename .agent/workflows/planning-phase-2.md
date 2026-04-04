@@ -73,6 +73,26 @@ For each significant decision, create ADR in `specs/adrs/`:
 
 Use **Display Template** from `council-planning.md` to show: ADR-XXX: [Decision Title]
 
+### Step 4B: Generate Database Design Document
+
+> **Governance check**: Read `config.yml → governance_mode`. If `lightweight`, SKIP this step. If `standard` or `enterprise`, this step is MANDATORY.
+
+1. Read `templates/database-design-template.md` for required structure
+2. Read the database technology ADR (created in Step 4) for technology selection
+3. Read `specs/scope-lock.md` for feature inventory driving data requirements
+4. Generate `specs/architecture/database-design.md`:
+   - **Section 1 (Overview)**: Derive entity groups from feature scope
+   - **Section 2 (Schema Design)**: Define tables for each data entity implied by features in scope-lock.md. For each table: columns, types, constraints, indexes, estimated row count, lifecycle.
+   - **Section 3 (Relationships)**: Define all FK relationships with cardinality and cascade behavior
+   - **Section 4 (Enums)**: Define all enumeration types
+   - **Section 5 (Time-Series)**: If monitoring/metrics features exist, define partitioning and retention
+   - **Section 6 (Caching)**: Define cache keys, TTLs, invalidation triggers based on access patterns
+   - **Section 7 (Migration)**: Specify tooling per ADR, naming convention, rollback approach
+   - **Section 8 (Security)**: RLS policies, roles, connection security, PII handling
+   - Flag areas needing more feature detail with `[REQUIRES FEAT SPEC: ...]`
+5. Cross-reference: Verify every feature in scope-lock.md has at least one table supporting its data needs
+6. Update WORKING-MEMORY.md with Database Design status
+
 ### Step 5: Architecture Diagrams
 
 Create diagrams for:
@@ -96,6 +116,8 @@ Before completing this phase, verify:
 - [ ] ADRs created for major decisions
 - [ ] Architecture diagrams created
 - [ ] Technical risks documented
+- [ ] Database Design Document created (or N/A if Lightweight mode)
+- [ ] Every feature in scope-lock.md has supporting data model
 
 ### Step 8: Complete Phase
 

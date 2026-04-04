@@ -157,6 +157,23 @@ After gathering initial requirements through conversation, **Execute Thoroughnes
 Follow **Thoroughness Protocol (T1-T5)** from `council-planning.md`.
 Use **Feature Categories** for the current `project_type` from `.context/project-presets.md`.
 
+### Step 4C: Generate Business Requirements Document (BRD)
+
+> **Governance check**: Read `config.yml → governance_mode`. If `lightweight`, SKIP this step (BRD is optional). If `standard` or `enterprise`, this step is MANDATORY.
+
+1. Read `.context/document-dependencies.md` — confirm BRD dependencies are satisfied (product-concept.md exists)
+2. Read `templates/brd-template.md` for the required structure
+3. Generate `specs/business/brd.md` using the product concept as input:
+   - **Section 2 (Business Objectives)**: Extract from product-concept.md Vision + Problem Statement + Success Metrics
+   - **Section 3 (Stakeholder Analysis)**: Derive from product-concept.md Target Users + Organizational Context
+   - **Section 5 (Functional Requirements)**: Create BR-XXX IDs for each business capability implied by Core Features
+   - **Section 7 (Integration Requirements)**: Extract from Organizational Context → Existing Technology Environment
+   - **Section 9 (ROI Analysis)**: Use Success Metrics + Constraints to estimate
+   - Flag all assumptions with `[ASSUMPTION: ...]`
+4. Present BRD summary to user for review
+5. Update `council-state/planning/WORKING-MEMORY.md` with BRD status
+6. Record in `progress.md`: "BRD generated: specs/business/brd.md"
+
 ### Step 5: Resume Session
 
 1. Read `project-context.md` for current phase
@@ -216,6 +233,7 @@ When Phase 8 gate passes:
 - Generate `handoffs/planning-handoff.md`
   - **If Feature cycle**: Handoff must clearly state scope (new features only) and reference existing codebase as baseline
   - **If Full cycle (non-initial)**: Handoff must reference `cycle-baseline.md` for existing context
+- `specs/business/brd.md` (if Standard/Enterprise mode — BR-XXX IDs referenced by FEAT specs)
 - Update `project-context.md` to mark Planning complete
 - Instruct user to run `/dev-start`
 

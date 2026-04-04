@@ -46,6 +46,22 @@ Read feature specifications:
 
 **Batch Awareness**: If `planning-tracker.md` exists, identify the current batch. Decompose ONLY features assigned to the current batch. Complete ALL features in the batch before stopping.
 
+### Step 2B: Generate Cross-Cutting Product Requirements
+
+> **Governance check**: If `lightweight`, SKIP. If `standard` or `enterprise`, MANDATORY.
+
+1. Read `templates/prd-crosscutting-template.md` for required structure
+2. Read ALL `specs/features/FEAT-XXX.md` files
+3. Read `product-concept.md` (Organizational Context, Constraints sections)
+4. Generate `specs/prd-crosscutting.md`:
+   - **Section 1 (NFRs)**: Synthesize performance, scalability, availability, security, compliance, accessibility, browser support, and i18n requirements from across all FEAT specs and product-concept constraints. Resolve conflicts (if FEAT-001 says <200ms and FEAT-005 says <500ms, use the stricter threshold).
+   - **Section 2 (AI/ML)**: Consolidate all AI-powered features across FEAT specs. Define quality thresholds, fallback behavior, prompt management, and cost budget.
+   - **Section 3 (Integrations)**: Consolidate all external system integrations. Define rate limits, error handling, and fallback behavior per integration.
+   - **Section 4 (Release Phasing)**: Map FEAT-XXX specs to release phases per product-concept priorities.
+   - **Section 5 (Open Questions)**: Aggregate unanswered questions from all FEAT specs.
+5. Present summary to user for review of NFR targets
+6. Update WORKING-MEMORY.md
+
 ### Step 3: Decompose into AIOUs
 
 For each feature in scope-lock.md (or current batch if batched), create AIOUs in `specs/aious/`. Every feature gets thorough decomposition — no feature receives abbreviated treatment.
@@ -123,6 +139,25 @@ Create `specs/wave-summary.md`:
 
 Use **Display Template** from `council-planning.md` to show: Wave Summary
 
+### Step 6B: Generate API Design Specification
+
+> **Governance check**: If `lightweight`, SKIP. If `standard` or `enterprise`, MANDATORY.
+
+1. Read `templates/api-specification-template.md` for required structure
+2. Read ALL `specs/features/FEAT-XXX.md` — extract "API Requirements" / "API Contracts" sections
+3. Read `specs/architecture/database-design.md` — data model informs response schemas
+4. Read relevant ADRs (API style, auth approach)
+5. Generate `specs/architecture/api-specification.md`:
+   - **Section 1 (Principles)**: Naming, versioning, pagination, filtering conventions per ADRs
+   - **Section 2 (Auth)**: Auth flow, header format, role-based access per security ADR
+   - **Section 3 (Endpoints)**: For EACH API endpoint across ALL FEAT specs: HTTP method + path, auth requirement, request schema, response schemas for ALL status codes (200, 400, 401, 403, 404, 500). Group by module/domain.
+   - **Section 4 (WebSocket)**: If any FEAT spec requires real-time features
+   - **Section 5 (Error Handling)**: Standard error envelope + error code registry
+   - **Section 6 (Webhooks)**: If any FEAT spec requires outbound notifications
+   - **Traceability table**: Map every endpoint to its FEAT-XXX and AIOU-XXX
+6. Cross-reference: Verify every FEAT spec's API requirements appear in the specification
+7. Update WORKING-MEMORY.md
+
 ### Step 7: Phase Completion Criteria
 
 **If batched** (planning-tracker.md exists):
@@ -136,6 +171,9 @@ Before completing the current batch, verify:
 - [ ] Update planning-tracker.md: mark current batch features as AIOUs ✅
 - [ ] **Count check**: Every FEAT in current batch has ≥1 AIOU
 - [ ] Connectivity matrix updated with this batch's cross-feature interactions
+- [ ] PRD cross-cutting specs created (or N/A if Lightweight)
+- [ ] API specification created with all endpoints (or N/A if Lightweight)
+- [ ] API endpoint ↔ FEAT traceability table complete
 
 After completing a batch: **STOP** and notify user. Display:
 ```
@@ -159,6 +197,9 @@ Before completing this phase, verify:
 - [ ] Wave summary created
 - [ ] Connectivity matrix created with all features represented
 - [ ] **Count check**: Every feature in scope-lock.md has ≥1 AIOU
+- [ ] PRD cross-cutting specs created (or N/A if Lightweight)
+- [ ] API specification created with all endpoints (or N/A if Lightweight)
+- [ ] API endpoint ↔ FEAT traceability table complete
 
 ### Step 8: Complete Phase
 
