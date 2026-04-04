@@ -19,6 +19,14 @@ A valid `planning-handoff.md` MUST contain ALL of these sections:
 - [ ] Technology stack
 - [ ] Key architectural decisions (reference ADRs)
 - [ ] Integration points
+- [ ] Database Design reference (`specs/architecture/database-design.md`) — or N/A if Lightweight
+- [ ] API Specification reference (`specs/architecture/api-specification.md`) — or N/A if Lightweight
+
+### 2b. Business Requirements (Standard/Enterprise only)
+**Required fields**:
+- [ ] BRD reference (`specs/business/brd.md`)
+- [ ] Key business objectives summary (top 5 from BRD)
+- [ ] BR-XXX → FEAT-XXX traceability confirmation
 
 ### 3. Feature Specifications
 **Required fields**:
@@ -50,6 +58,9 @@ A valid `planning-handoff.md` MUST contain ALL of these sections:
 - [ ] Data protection requirements
 - [ ] Threat model reference
 - [ ] Security checklist status
+- [ ] Trust zone diagram reference
+- [ ] Security controls matrix reference
+- [ ] Attack surface analysis reference
 
 ### 7. Infrastructure Requirements
 **Required fields**:
@@ -57,6 +68,10 @@ A valid `planning-handoff.md` MUST contain ALL of these sections:
 - [ ] Resource requirements
 - [ ] Scaling considerations
 - [ ] Monitoring requirements
+- [ ] NFR targets summary (from `specs/prd-crosscutting.md` §1 — performance, scalability, availability)
+- [ ] CI/CD pipeline spec reference (`specs/infrastructure/ci-cd-spec.md`) — or N/A if Lightweight
+- [ ] Monitoring plan reference (`specs/infrastructure/monitoring-plan.md`) — or N/A if Lightweight
+- [ ] SLI/SLO definitions
 
 ### 8. Verification & Sign-off
 **Required fields**:
@@ -84,6 +99,12 @@ A valid `planning-handoff.md` MUST contain ALL of these sections:
 - [ ] Security Requirements present and complete
 - [ ] Infrastructure Requirements present and complete
 - [ ] Sign-off section present and signed
+
+- [ ] Business Requirements present (Standard/Enterprise): YES/NO/N/A
+- [ ] Database Design referenced: YES/NO/N/A
+- [ ] API Specification referenced: YES/NO/N/A
+- [ ] NFR targets in Infrastructure section: YES/NO/N/A
+- [ ] Consistency audit result: CLEAN/N/A
 
 **VALIDATION STATUS**: VALID / INVALID
 ```

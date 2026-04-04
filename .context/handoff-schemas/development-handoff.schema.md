@@ -34,6 +34,16 @@ A valid `development-handoff.md` MUST contain ALL of these sections:
 - [ ] Environment variables required
 - [ ] Deployment steps
 - [ ] Rollback procedure
+- [ ] Operational runbook reference (`specs/operations/runbook.md`) — or N/A if Lightweight/Standard
+- [ ] SLI/SLO baselines from production (or "pending — first deploy")
+
+### 5b. Technical Documentation (Standard/Enterprise only)
+**Required fields**:
+- [ ] README.md exists at project root
+- [ ] ARCHITECTURE.md exists
+- [ ] API_GUIDE.md exists (or N/A if no API)
+- [ ] TROUBLESHOOTING.md exists
+- [ ] All docs reference actual implemented state (not planning-phase specs)
 
 ### 6. Verification & Sign-off
 **Required fields**:
@@ -58,6 +68,9 @@ A valid `development-handoff.md` MUST contain ALL of these sections:
 - [ ] Known Issues documented (count: ___)
 - [ ] Deployment Instructions complete
 - [ ] Sign-off present and signed
+
+- [ ] Operational Runbook present: YES/NO/N/A
+- [ ] Technical Documentation present: YES/NO/N/A (count: ___)
 
 **VALIDATION STATUS**: VALID / INVALID
 ```
