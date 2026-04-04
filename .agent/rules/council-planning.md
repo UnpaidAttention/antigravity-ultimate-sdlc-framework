@@ -21,16 +21,31 @@ These produce a `planning-handoff.md` compatible with standard Development Counc
 | Phase | Name | Key Deliverable |
 |-------|------|-----------------|
 | 1 | Discovery | idea-intake.md |
+| 1→1.5 | Business Analysis | **brd.md** (Standard/Enterprise) |
 | 1.5 | Deliberation | feature-candidates.md |
-| **Gate 1.5** | Feature Completeness | **GATE** - All features verified |
-| 2 | Architecture | ADR-XXX documents |
-| 2.5 | Feature Deep-Dive | DIVE-XXX analysis (all features) |
+| **Gate 1.5** | Feature Completeness | **GATE** |
+| 2 | Architecture | ADR-XXX documents, **database-design.md** (Standard/Enterprise) |
+| 2.5 | Feature Deep-Dive | DIVE-XXX analysis |
 | 3 | Features | FEAT-XXX specifications |
-| 3.5 | AIOU Decomposition | AIOU specs + waves |
-| 4-7 | Supporting Specs | Security, Testing, Infra, Sprint specs |
+| 3→3.5 | Cross-Cutting Specs | **prd-crosscutting.md** (Standard/Enterprise) |
+| 3.5 | AIOU Decomposition | AIOU specs + waves + **api-specification.md** (Standard/Enterprise) |
+| **Gate 3.5** | AIOU Decomposition | **GATE** |
+| 4 | Security | threat-model.md (enriched: STRIDE + trust zones + controls matrix) |
+| 5 | Testing | test-plan.md (enriched: multi-level + performance + AI quality) |
+| 6 | Infrastructure | infrastructure-spec.md + **ci-cd-spec.md** + **monitoring-plan.md** |
+| 7 | Sprint Planning | sprint-plan.md (enriched: critical path + risk register + DoD) |
 | 8 | Launch Ready | planning-handoff.md |
 
 **Note**: Planning uses **batch mode** when feature count ≥8. See § Planning Batch Mode below. Development Council uses multi-run mode — see UNIVERSAL-RULES §0.14.
+
+### Feed-Forward Reference Protocol
+
+Before generating any deliverable, the agent MUST read all upstream documents listed in `.context/document-dependencies.md § Per-Phase Required Inputs`. This ensures:
+1. No contradictions with prior decisions
+2. Correct terminology and ID references (BR-XXX, FEAT-XXX, AIOU-XXX)
+3. NFR targets and constraints are respected downstream
+
+**Violation**: Generating a document without reading its required inputs is a PRH violation (Premature Completion — PRH-005).
 
 ## Quality Gates
 
