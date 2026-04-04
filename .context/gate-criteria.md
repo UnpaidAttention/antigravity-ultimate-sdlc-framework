@@ -91,6 +91,7 @@ Adapt to your stack. At minimum, run at the indicated gates:
 | 9 | Scope lock ready | All data needed to generate `specs/scope-lock.md` is present |
 | 10 | Complexity classified | Every feature has Simple/Moderate/Complex classification |
 | 11 | BRD exists (Standard/Enterprise) | `specs/business/brd.md` exists with all 10 sections (or N/A if Lightweight) |
+| 12 | Cross-document consistency (Standard/Enterprise) | Consistency audit run (per `.context/consistency-audit-template.md § Gate 1.5`): 0 BLOCKING issues (or N/A if Lightweight) |
 
 **On PASS**: Generate `specs/scope-lock.md` — the canonical list of all in-scope features. This file is referenced by all downstream phases and gates.
 
@@ -106,6 +107,7 @@ Adapt to your stack. At minimum, run at the indicated gates:
 - [ ] User journeys mapped: ___/___ personas
 - [ ] scope-lock.md generated: YES/NO
 - [ ] BRD exists: YES/NO/N/A (Lightweight)
+- [ ] Consistency audit: CLEAN / ___ BLOCKING issues (or N/A)
 **GATE STATUS**: PASS / FAIL
 ```
 
@@ -210,6 +212,7 @@ If the adversarial review identifies genuine gaps: add them as findings, fix bef
 | 11 | **If frontend**: No banned fonts | No Inter, Arial, Roboto, system-ui |
 | 12 | **If frontend**: Color palette defined | CSS custom properties or OKLCH/HSL values |
 | 13 | API spec coverage (Standard/Enterprise) | All implemented endpoints exist in `specs/architecture/api-specification.md` (or N/A if Lightweight) |
+| 14 | Cross-document consistency (Standard/Enterprise) | Consistency audit run (per `.context/consistency-audit-template.md § Gate I4`): 0 BLOCKING issues between planned specs and implemented code (or N/A if Lightweight) |
 
 > Criteria 10-12 apply only if the project includes Wave 5 AIOUs (frontend work). For backend-only or non-web projects, mark as N/A.
 
@@ -220,6 +223,7 @@ If the adversarial review identifies genuine gaps: add them as findings, fix bef
 - [ ] API endpoints: ___/___ | Waves 0-4 AIOUs: all complete
 - [ ] API error responses: ___/___ endpoints handle 400+401/403+404+500 (as applicable) | Error response tests: ___
 - [ ] **If frontend**: Design implemented: YES/NO/N/A | Banned fonts: 0/N/A | Colors defined: YES/NO/N/A
+- [ ] Consistency audit: CLEAN / ___ BLOCKING issues (or N/A)
 **GATE STATUS**: PASS / FAIL
 ```
 
