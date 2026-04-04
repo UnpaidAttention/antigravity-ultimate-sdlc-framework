@@ -39,6 +39,8 @@ Not all gates are active in every mode. Read `config.yml → governance_mode` to
 
 **Simplified** gates use the same criteria but fewer items (skip informational criteria, keep quality-floor criteria).
 
+> **Playbook document gate criteria**: Criteria checking for BRD, PRD cross-cutting, API spec, Database Design, Runbook, Tech Docs, and Consistency Audits are automatically N/A in Lightweight mode. See `.context/governance-modes.md § Playbook Document Requirements` for the full matrix.
+
 See `.context/governance-modes.md` for full mode definitions.
 
 ---
@@ -88,6 +90,7 @@ Adapt to your stack. At minimum, run at the indicated gates:
 | 8 | Feature categories | Category checklist completed (per `project_type` — see `.context/project-presets.md`) |
 | 9 | Scope lock ready | All data needed to generate `specs/scope-lock.md` is present |
 | 10 | Complexity classified | Every feature has Simple/Moderate/Complex classification |
+| 11 | BRD exists (Standard/Enterprise) | `specs/business/brd.md` exists with all 10 sections (or N/A if Lightweight) |
 
 **On PASS**: Generate `specs/scope-lock.md` — the canonical list of all in-scope features. This file is referenced by all downstream phases and gates.
 
@@ -102,6 +105,7 @@ Adapt to your stack. At minimum, run at the indicated gates:
 - [ ] Feature category checklist completed: YES/NO
 - [ ] User journeys mapped: ___/___ personas
 - [ ] scope-lock.md generated: YES/NO
+- [ ] BRD exists: YES/NO/N/A (Lightweight)
 **GATE STATUS**: PASS / FAIL
 ```
 
@@ -123,6 +127,10 @@ Adapt to your stack. At minimum, run at the indicated gates:
 | 9 | No blocking TBD/DEFERRED | 0 matches for current phase |
 | 10 | Connectivity matrix | `specs/connectivity-matrix.md` exists with all features represented |
 | 11 | FEAT spec completeness | Every FEAT spec has all required sections per Feature Specification Matrix in `council-planning.md` — with substantive content (not 1-line placeholders). Sections: Purpose, User Stories, Acceptance Criteria, Data Requirements, API Contracts, UI Requirements, Edge Cases, Dependencies, Component Inventory, Navigation & Placement, Security Test Scenarios (as applicable per `project_type`) |
+| 12 | PRD cross-cutting exists (Standard/Enterprise) | `specs/prd-crosscutting.md` exists with NFR targets defined (or N/A if Lightweight) |
+| 13 | API specification exists (Standard/Enterprise) | `specs/architecture/api-specification.md` exists with all endpoints from FEAT specs (or N/A if Lightweight) |
+| 14 | Database design exists (Standard/Enterprise) | `specs/architecture/database-design.md` exists (or N/A if Lightweight) |
+| 15 | Cross-document consistency | Consistency audit run (per `.context/consistency-audit-template.md`): 0 BLOCKING issues |
 
 ```markdown
 ## Gate 3.5 Verification
@@ -133,6 +141,8 @@ Adapt to your stack. At minimum, run at the indicated gates:
 - [ ] Sized: ___/___ | Waves assigned: ___/___ | Dependencies: ___/___
 - [ ] Circular dependency check: PASS/FAIL
 - [ ] TBD/DEFERRED blocking current phase: 0
+- [ ] PRD cross-cutting: YES/NO/N/A | API spec: YES/NO/N/A | DB design: YES/NO/N/A
+- [ ] Consistency audit: CLEAN / ___ BLOCKING issues
 **GATE STATUS**: PASS / FAIL
 ```
 
@@ -150,6 +160,8 @@ Adapt to your stack. At minimum, run at the indicated gates:
 | 6 | ADRs complete | All Status: Accepted |
 | 7 | Handoff generated | `handoffs/planning-handoff.md` exists |
 | 8 | Handoff validates against schema | All 8 sections per `planning-handoff.schema.md` have content |
+| 9 | Cross-document consistency | Consistency audit run: 0 BLOCKING issues across all specs |
+| 10 | BRD traceability (Standard/Enterprise) | Every BR-XXX in BRD has ≥1 FEAT spec covering it (or N/A if Lightweight) |
 
 **Handoff validation**: Use `.context/handoff-schemas/planning-handoff.schema.md` as the single source of truth for required sections (8 sections including Design Direction).
 
@@ -171,6 +183,8 @@ If the adversarial review identifies genuine gaps: add them as findings, fix bef
 - [ ] Security threat model exists: YES/NO
 - [ ] ADRs accepted: ___/___ | planning-handoff.md exists: YES/NO
 - [ ] Handoff validates against schema: ___/8 sections
+- [ ] Consistency audit: CLEAN / ___ BLOCKING issues
+- [ ] BRD traceability: ___/___ BR-XXX covered by FEAT specs (or N/A)
 **GATE STATUS**: PASS / FAIL
 ```
 
@@ -195,6 +209,7 @@ If the adversarial review identifies genuine gaps: add them as findings, fix bef
 | 10 | **If frontend**: Design direction implemented | CSS custom properties match design doc values |
 | 11 | **If frontend**: No banned fonts | No Inter, Arial, Roboto, system-ui |
 | 12 | **If frontend**: Color palette defined | CSS custom properties or OKLCH/HSL values |
+| 13 | API spec coverage (Standard/Enterprise) | All implemented endpoints exist in `specs/architecture/api-specification.md` (or N/A if Lightweight) |
 
 > Criteria 10-12 apply only if the project includes Wave 5 AIOUs (frontend work). For backend-only or non-web projects, mark as N/A.
 
@@ -234,6 +249,9 @@ If the adversarial review identifies genuine gaps: add them as findings, fix bef
 | 14 | **If frontend**: UI wiring verification passed | All runs have `ui-verify-run-[N].md` with PASS verdict (0 CRITICAL, 0 HIGH) |
 | 15 | **If frontend**: Navigation architecture complete | All routes from `ui-design-plan.md` navigation map exist and render |
 | 16 | **If frontend**: Interactive elements wired | All buttons, forms, modals from `ui-design-plan.md` inventory are functional |
+| 17 | Runbook exists (Enterprise) | `specs/operations/runbook.md` exists with all applicable scenarios from checklist (or N/A if Lightweight/Standard) |
+| 18 | Tech docs generated (Standard/Enterprise) | `docs/` contains README.md and ARCHITECTURE.md at minimum (or N/A if Lightweight) |
+| 19 | Cross-document consistency | Consistency audit run: 0 BLOCKING issues |
 
 > Criteria 9-16 apply only if the project includes frontend work. For backend-only or non-web projects, mark as N/A.
 
@@ -250,6 +268,8 @@ If the adversarial review identifies genuine gaps: add them as findings, fix bef
 - [ ] **If frontend**: UI wiring verification: ___/___ runs PASS | 0 CRITICAL | 0 HIGH
 - [ ] **If frontend**: Navigation complete: ___/___ routes exist and render
 - [ ] **If frontend**: Interactive elements: ___/___ wired and functional
+- [ ] Runbook: YES/NO/N/A | Tech docs: YES/NO/N/A
+- [ ] Consistency audit: CLEAN / ___ BLOCKING issues
 **GATE STATUS**: PASS / FAIL
 ```
 

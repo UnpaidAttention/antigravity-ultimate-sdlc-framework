@@ -16,6 +16,24 @@ Scale framework governance to project size. Small projects get lightweight proce
 
 ---
 
+## Playbook Document Requirements per Mode
+
+| Document | Location | Lightweight | Standard | Enterprise |
+|----------|----------|------------|----------|------------|
+| BRD | `specs/business/brd.md` | ❌ Skip | ✅ Required | ✅ Required |
+| PRD Cross-Cutting | `specs/prd-crosscutting.md` | ❌ Skip | ✅ Required | ✅ Required |
+| Database Design | `specs/architecture/database-design.md` | ❌ Skip | ✅ Required | ✅ Required |
+| API Specification | `specs/architecture/api-specification.md` | ❌ Skip | ✅ Required | ✅ Required |
+| CI/CD Spec (detailed) | `specs/infrastructure/ci-cd-spec.md` | ❌ Skip | ✅ Required | ✅ Required |
+| Monitoring Plan | `specs/infrastructure/monitoring-plan.md` | ❌ Skip | ✅ Required | ✅ Required |
+| Runbook | `specs/operations/runbook.md` | ❌ Skip | ⚠️ Recommended | ✅ Required |
+| Tech Docs Suite | `docs/` | ⚠️ Recommended | ✅ Required | ✅ Required |
+| Consistency Audits | At gates | ❌ Skip | ✅ Required | ✅ Required |
+
+**⚠️ Recommended** = Generate unless user explicitly opts out. Not a gate-blocking requirement.
+
+---
+
 ## Mode Detection
 
 Set automatically during `/init` or `/new-cycle` based on feature count:
@@ -34,6 +52,8 @@ Set automatically during `/init` or `/new-cycle` based on feature count:
 - **Single gate**: Launch Ready (Gate 8 — abbreviated checklist)
 - **Output**: `planning-handoff.md` with all 8 sections (same schema, less ceremony)
 - **No separate deliberation phase** — features are small enough to scope directly
+- **Playbook documents skipped** — BRD, PRD Cross-Cutting, Database Design, API Specification, CI/CD Spec, Monitoring Plan, Runbook, Consistency Audits are all skipped. Features are small enough that per-feature FEAT specs and the planning handoff are sufficient.
+- **Optional enrichments** — User can request any playbook document even in Lightweight mode by asking for it explicitly.
 
 ### Development
 - **No multi-run** — all AIOUs fit in a single pass
