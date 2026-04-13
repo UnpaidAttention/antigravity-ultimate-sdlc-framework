@@ -171,6 +171,9 @@ For EVERY AIOU that produces testable code, follow the Red-Green-Refactor cycle:
 - Read parent FEAT-XXX spec + AIOU-XXX spec + deep-dive DIVE-XXX (if exists)
 - Search codebase for existing patterns matching this AIOU's requirements
 - If existing pattern found: follow it. Do NOT create an alternative pattern.
+- **Wave 2 additional context**: Read `specs/architecture/database-design.md` (if exists) — use as implementation blueprint for data layer AIOUs. Schema design, indexes, migration strategy are authoritative.
+- **Wave 4 additional context**: Read `specs/architecture/api-specification.md` (if exists) — use as implementation blueprint for API layer AIOUs. Endpoint paths, request/response schemas, error codes, and auth requirements are authoritative.
+- **All waves**: Read `specs/prd-crosscutting.md` §1 NFRs (if exists) — performance budgets, security requirements, and accessibility standards apply to all implementation work.
 
 ### 1. Red Phase — Write Failing Tests
 - Each acceptance criterion → at least one test case
@@ -487,3 +490,24 @@ This enables clean session resumption and provides audit trail of development ac
 ## Recovery
 
 If recovering mid-wave, verify last completed AIOU via WORKING-MEMORY.md and resume from that point. See `/recover` for full protocol.
+
+### Post-Gate I8: Operational Readiness Documents
+
+> **Governance check**: Read `config.yml → governance_mode`.
+
+**Step 1: Generate Operational Runbook** (Enterprise: REQUIRED | Standard: RECOMMENDED | Lightweight: SKIP)
+1. Read `templates/runbook-template.md`
+2. Read `specs/security/threat-model.md` — failure modes inform scenarios
+3. Read `specs/architecture/api-specification.md` — integration endpoints inform failure scenarios
+4. Read `specs/infrastructure/monitoring-plan.md` — alerting rules inform symptoms
+5. Generate `specs/operations/runbook.md` covering all 12 mandatory scenarios from the checklist
+6. Each scenario documents actual system behavior (not theoretical — this is post-implementation)
+
+**Step 2: Generate Technical Documentation Suite** (Standard/Enterprise: REQUIRED | Lightweight: RECOMMENDED)
+1. Read `templates/tech-docs-checklist.md`
+2. Generate docs from actual implemented codebase:
+   - `README.md` — setup, env vars, commands from actual package.json/Makefile
+   - `ARCHITECTURE.md` — component map from actual directory structure, links to ADRs
+   - `API_GUIDE.md` — from `specs/architecture/api-specification.md` + actual routes
+   - `TROUBLESHOOTING.md` — common issues discovered during development
+3. Verify all checklist items checked

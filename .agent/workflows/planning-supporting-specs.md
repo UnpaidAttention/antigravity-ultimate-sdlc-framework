@@ -39,6 +39,21 @@ Identify and document:
 - System assets (servers, databases, APIs)
 - Intellectual property
 
+### A1b: Trust Zone Mapping
+
+Define trust boundaries and zones for the system:
+
+1. Read architecture diagrams from Phase 2
+2. Identify trust zones:
+   - **External** (untrusted): Public internet, third-party APIs, user browsers/devices
+   - **DMZ** (semi-trusted): Load balancers, API gateways, CDN edge nodes
+   - **Application** (trusted): Application servers, internal services, message queues
+   - **Data** (highly trusted): Databases, secret stores, encryption key management
+3. Map every component from architecture to its trust zone
+4. Document data flows that cross trust boundaries — these are primary attack vectors
+5. For each boundary crossing, note: protocol, authentication method, encryption, and data sensitivity level
+6. Save trust zone diagram description in security specs section of WORKING-MEMORY.md
+
 ### A2: Threat Modeling (STRIDE)
 
 | Threat | Description | Mitigation |
@@ -68,6 +83,20 @@ For each high-risk threat, apply DREAD scoring (1-10 each):
 
 Priority: >=7 = Critical, 5-6 = High, 3-4 = Medium, 1-2 = Low
 
+### A2b: Security Controls Matrix
+
+Create a controls matrix mapping threats to concrete countermeasures:
+
+| Threat ID | Threat | DREAD Score | Control | Control Type | Implementation Layer | AIOU Reference | Verification Method |
+|-----------|--------|-------------|---------|-------------|---------------------|----------------|---------------------|
+| T-XXX | [from STRIDE] | [score] | [specific control] | Preventive/Detective/Corrective | [trust zone] | AIOU-XXX | [how to test] |
+
+For each control:
+1. Specify whether it is preventive (blocks attack), detective (identifies attack), or corrective (recovers from attack)
+2. Map to the trust zone boundary it protects
+3. Reference the AIOU that will implement it
+4. Define a concrete verification method (unit test, penetration test, audit log review, etc.)
+
 ### A3: Security Requirements
 
 Document:
@@ -87,6 +116,27 @@ Define:
 - Secret management
 - Security boundaries
 
+### A4b: Attack Surface Analysis
+
+Document the system's attack surface by enumerating all entry points:
+
+1. **Network entry points**: Every exposed port, endpoint, and protocol
+2. **Authentication surfaces**: Login forms, API key endpoints, OAuth callbacks, token refresh
+3. **File upload/download**: Any endpoint accepting or serving files
+4. **Admin interfaces**: Management consoles, debug endpoints, health checks with sensitive data
+5. **Third-party integrations**: Webhook receivers, callback URLs, SSO endpoints
+6. **Client-side surfaces**: Local storage, cookies, postMessage handlers, deep links
+
+For each entry point, document:
+- URL/path pattern
+- Authentication requirement (none, API key, session, OAuth)
+- Input validation applied
+- Rate limiting applied
+- Logging/monitoring coverage
+- Risk rating (Critical/High/Medium/Low)
+
+Flag any entry point missing authentication or rate limiting as `[SECURITY GAP: ...]`.
+
 ### A5: Update AIOUs
 
 Add security requirements to relevant AIOUs:
@@ -99,8 +149,11 @@ Add security requirements to relevant AIOUs:
 
 Before proceeding to Sub-Phase B:
 - [ ] Threat model complete
+- [ ] Trust zones mapped with all boundary crossings documented
+- [ ] Security controls matrix complete with verification methods
 - [ ] Security requirements documented
 - [ ] Security architecture defined
+- [ ] Attack surface documented with all entry points enumerated
 - [ ] Relevant AIOUs updated with security requirements
 - [ ] Compliance requirements identified
 
@@ -137,6 +190,58 @@ Before proceeding to Sub-Phase B:
 #### Security Testing
 - SAST tools, DAST approach, penetration testing scope
 
+### B1b: Integration Test Specifications
+
+For each service-to-service and service-to-database interaction:
+
+1. Define mock/stub strategy:
+   - Which dependencies are mocked vs. real (test containers, in-memory DBs)
+   - Mock fidelity level (shallow stubs vs. contract-verified mocks)
+2. Define contract tests for each API boundary (consumer-driven or provider-driven)
+3. Specify test database strategy:
+   - Schema migration before test suite
+   - Data seeding approach (fixtures, factories)
+   - Isolation method (transactions, truncation, separate DB per suite)
+4. Map integration test scenarios to FEAT specs
+
+### B1c: Performance Test Plan
+
+Define performance testing approach:
+
+1. **Load profiles**:
+   - Normal load: [expected concurrent users, requests/sec]
+   - Peak load: [2-3x normal, event-driven spikes]
+   - Stress test: [find breaking point]
+   - Soak test: [sustained load over hours to find memory leaks]
+2. **Key transactions to benchmark**: Map to FEAT specs and API endpoints
+3. **Performance budgets**:
+   - API response time: p50, p95, p99 targets per endpoint category
+   - Page load time: LCP, FID, CLS targets
+   - Database query time: p95 target per query type
+4. **Test data volume**: Define realistic data volumes for each entity (match database-design.md estimates)
+5. **Environment requirements**: Specify infrastructure parity needed for meaningful results
+
+### B1d: AI Output Quality Testing
+
+> Skip if no FEAT specs include AI/ML features.
+
+For each AI-powered feature:
+
+1. Define quality metrics:
+   - Accuracy/relevance threshold (e.g., >85% user satisfaction)
+   - Hallucination detection method
+   - Response latency budget
+   - Cost per invocation budget
+2. Define test datasets:
+   - Golden set: curated input→expected output pairs
+   - Edge cases: adversarial inputs, empty inputs, multilingual inputs
+   - Regression set: previously-failed cases
+3. Define fallback testing:
+   - Behavior when AI service is unavailable
+   - Behavior when response quality is below threshold
+   - Graceful degradation to non-AI path
+4. Define evaluation method: automated scoring, human review, or hybrid
+
 ### B2: Test Coverage Matrix
 
 Map tests to requirements:
@@ -166,6 +271,9 @@ Plan:
 
 Before proceeding to Sub-Phase C:
 - [ ] Test levels defined
+- [ ] Integration test mock strategies documented per service boundary
+- [ ] Performance test profiles defined (normal, peak, stress, soak)
+- [ ] AI output quality testing planned (or N/A if no AI features)
 - [ ] Coverage targets set
 - [ ] Test frameworks selected
 - [ ] Test coverage matrix created
@@ -196,23 +304,52 @@ Before proceeding to Sub-Phase C:
 - Provider and region selection
 - Cost estimation
 
-### C2: CI/CD Pipeline
+### C2: CI/CD Pipeline Specification
 
-Design pipeline stages:
-```
-Build → Test → Security Scan → Deploy Staging → Verify → Deploy Prod
-```
+Design and document a comprehensive CI/CD pipeline. Save to `specs/infrastructure/ci-cd-spec.md`:
 
-- Build configuration
-- Deployment automation
-- Rollback procedures
+1. **Repository structure**: Monorepo vs. polyrepo, branch naming conventions
+2. **Branch strategy**: Trunk-based, GitFlow, or GitHub Flow — with merge/rebase policy
+3. **Pipeline stages** (define per-stage: trigger, tools, timeout, failure action):
+   ```
+   Lint → Build → Unit Test → Integration Test → Security Scan → Build Image → Deploy Staging → Smoke Test → Deploy Prod → Post-Deploy Verify
+   ```
+4. **Environment promotion**: Dev → Staging → Production gates and approval requirements
+5. **Secret injection**: How secrets are provided to each pipeline stage (vault, CI secrets, OIDC)
+6. **Container strategy**: Base image selection, multi-stage builds, image scanning, registry
+7. **Database migration integration**: When migrations run in the pipeline, rollback on failure
+8. **Rollback automation**: Automatic rollback triggers (health check failure, error rate spike), manual rollback procedure
+9. **Pipeline monitoring**: Build time tracking, flaky test detection, deployment frequency metrics
+10. **Artifact management**: Build artifact storage, retention policy, deployment manifests
 
 ### C3: Monitoring & Observability
+
+Save to `specs/infrastructure/monitoring-plan.md`.
 
 Plan:
 - Logging (centralized), Metrics (application, infrastructure)
 - Tracing (distributed), Alerting (thresholds, escalation)
 - Dashboards
+
+**SLI/SLO Definitions Table** (MANDATORY):
+
+| Service/Endpoint | SLI (what to measure) | SLO Target | Measurement Window | Error Budget | Alert Threshold |
+|-----------------|----------------------|------------|-------------------|-------------|----------------|
+| [API overall] | Availability (successful requests / total) | 99.9% | 30-day rolling | 0.1% (~43 min) | <99.5% over 1hr |
+| [API latency] | Request latency p99 | <500ms | 30-day rolling | — | p99 >1s for 5min |
+| [Key transaction] | Success rate | 99.95% | 30-day rolling | 0.05% | <99.8% over 30min |
+
+Define for each critical service and user-facing endpoint.
+
+**Alerting Rules**:
+- Define severity levels: P1 (page immediately), P2 (page during business hours), P3 (ticket), P4 (dashboard only)
+- Map each SLO breach to a severity level
+- Define escalation paths per severity
+
+**On-Call Procedures**:
+- Rotation schedule and tooling
+- Runbook location and format
+- Incident response process (detect → triage → mitigate → resolve → postmortem)
 
 ### C4: Disaster Recovery
 
@@ -233,8 +370,10 @@ Plan:
 
 Before proceeding to Sub-Phase D:
 - [ ] Deployment architecture documented
-- [ ] CI/CD pipeline designed
-- [ ] Monitoring strategy defined
+- [ ] CI/CD pipeline specification saved to `specs/infrastructure/ci-cd-spec.md`
+- [ ] Monitoring plan saved to `specs/infrastructure/monitoring-plan.md`
+- [ ] SLI/SLO definitions complete for all critical services
+- [ ] Alerting rules defined with severity levels and escalation paths
 - [ ] Disaster recovery plan created
 - [ ] Infrastructure as Code approach selected
 - [ ] Cost estimation completed
@@ -260,6 +399,49 @@ For each AIOU, estimate:
 Organize AIOUs by wave into sprints:
 
 Use **Display Template** from `council-planning.md` to show: Sprint 1: Foundation
+
+### D2b: Critical Path Analysis
+
+Identify the critical path through the development plan:
+
+1. Map AIOU dependencies as a directed acyclic graph (DAG)
+2. Calculate earliest start, earliest finish, latest start, latest finish for each AIOU
+3. Identify the critical path — the longest chain of dependent AIOUs
+4. Calculate total float for non-critical AIOUs
+5. Document:
+   - Critical path AIOUs (these cannot slip without delaying the project)
+   - Near-critical paths (float < 1 sprint)
+   - Parallelization opportunities (independent AIOUs that can be worked simultaneously)
+
+### D2c: Risk Register
+
+Create a project risk register with minimum 5 risks:
+
+| Risk ID | Risk Description | Probability (1-5) | Impact (1-5) | Risk Score | Mitigation Strategy | Contingency Plan | Owner | Status |
+|---------|-----------------|-------------------|-------------|------------|--------------------|--------------------|-------|--------|
+| R-001 | [description] | [1-5] | [1-5] | [P×I] | [how to reduce probability/impact] | [what to do if it happens] | [role] | Open |
+
+Categories to consider:
+- Technical risks (new technology, complex integrations, performance unknowns)
+- Resource risks (skill gaps, availability, onboarding time)
+- External risks (third-party API changes, regulatory changes, vendor reliability)
+- Schedule risks (underestimation, scope creep, dependency delays)
+- Security risks (new attack vectors, compliance gaps)
+
+### D2d: Global Definition of Done
+
+Define the project-wide Definition of Done that applies to ALL AIOUs:
+
+1. **Code quality**: Passes linting, follows coding standards, no TODO/FIXME without ticket
+2. **Testing**: Unit tests pass, integration tests pass, coverage meets target
+3. **Security**: No critical/high vulnerabilities, input validation, auth checks
+4. **Documentation**: API docs updated, inline comments for complex logic, AIOU acceptance criteria met
+5. **Review**: Code review approved by at least one reviewer
+6. **Performance**: Meets performance budget defined in B1c
+7. **Accessibility**: Meets WCAG level defined in prd-crosscutting.md (if applicable)
+8. **Deployment**: Deployable to staging without manual intervention
+
+This DoD supplements (does not replace) individual AIOU acceptance criteria.
 
 ### D3: Timeline
 
@@ -293,6 +475,9 @@ Verify:
 Before completing:
 - [ ] All AIOUs estimated
 - [ ] Sprints defined
+- [ ] Critical path identified with float analysis
+- [ ] Risk register created with minimum 5 risks
+- [ ] Global Definition of Done documented
 - [ ] Timeline created
 - [ ] Risks identified with mitigations
 - [ ] Dependencies validated
